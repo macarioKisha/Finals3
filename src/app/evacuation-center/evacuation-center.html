@@ -1,0 +1,95 @@
+<div class="container my-5">
+<div class="card shadow-sm mb-4 border-0">
+<div class="card-body text-center">
+<h1 class="h3 mb-1">Evacuation Center</h1>
+<p class="text-muted small mb-0"></p>
+</div>
+</div>
+<form class="card mb-4 shadow-sm p-3">
+<div class="row g-3 align-items-center">
+<div class="col-6 col-md-3">
+<input class="form-control form-control-lg rounded"
+type="date" [value]="date()"
+(input)="date.set($any($event.target).value)"
+placeholder="date">
+</div>
+<div class="col-12 col-md-5">
+<input class="form-control form-control-lg rounded" type="text"
+[value]="barangay()"
+(input)="barangay.set($any($event.target).value)"
+placeholder="Location">
+</div>
+<div class="col-6 col-md-3">
+<input class="form-control form-control-lg rounded"
+type="number" [value]="numberOfFamilies()"
+(input)="numberOfFamilies.set($any($event.target).value)"
+placeholder="Type of Incident">
+</div>
+<div class="col-12 col-md-2 d-grid">
+<input class="form-control form-control-lg rounded"
+type="text" [value]="reliefItems()"
+(input)="reliefItems.set($any($event.target).value)"
+placeholder="Damage Level">
+</div>
+<div class="col-12 d-grid">
+<input class="form-control form-control-lg rounded"
+type="text" [value]="distributedBy()"
+(input)="distributedBy.set($any($event.target).value)"
+placeholder="attendingPhysician">
+
+</div>
+<button (click)="addRecord()" class="btn btn-lg btn-primary
+rounded" type="button">Add Record</button>
+</div>
+</form>
+<section>
+<div class="row gy-3" *ngFor="let record of records">
+<div class="col-12">
+<div class="card p-3 shadow-sm border-0">
+<div class="row g-2 align-items-center">
+<div class="col-sm-4">
+<input class="form-control" [value]="record.date"
+(input)="record.date= $any($event.target).value"
+placeholder="date">
+</div>
+<div class="col-sm-4">
+<input class="form-control" [value]="record.barangay"
+(input)="record.barangay = $any($event.target).value"
+placeholder="barangay">
+</div>
+<div class="col-sm-4">
+<input class="form-control"
+[value]="record.numberOfFamilies"
+(input)="record.numberOfFamilies=
+$any($event.target).value" placeholder="number Of Families">
+</div>
+<div class="col-sm-4">
+<input class="form-control"
+[value]="record.reliefItems"
+(input)="record.reliefItems =
+$any($event.target).value" placeholder="Relief Items">
+</div>
+<div class="col-sm-2">
+<input class="form-control" type="text"
+[value]="record.distributedBy"
+(input)="record.distributedBy =
+$any($event.target).value" placeholder="Distributed By">
+</div>
+<div class="col-12 mt-3 d-flex justify-content-end
+gap-2">
+
+<button class="btn btn-sm btn-outline-primary"
+(click)="updateRecords(record.id)">Update</button>
+<button class="btn btn-sm btn-outline-danger"
+(click)="deleteRecord(record.id)">Delete</button>
+</div>
+</div>
+</div>
+</div>
+<div class="col-12" *ngIf="records.length === 0">
+<div class="card p-3 text-center text-muted border-0">No record
+yet — add one using the form above.</div>
+</div>
+</div>
+</section>
+</div>
